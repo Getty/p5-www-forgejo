@@ -26,7 +26,7 @@ and hazards are in `.claude/rules/www-forgejo-rules.md`.
 | Implement / refactor / debug behavior-relevant code | `www-forgejo-worker` (default) |
 | Commits, `Changes`, card → done, pre-release audit | `www-forgejo-release-manager` |
 
-The agents carry their skills via `briefing.skills` (see `.claude/agents/`); the main
+The agents carry their skills via `skills:` (see `.claude/agents/`); the main
 agent delegates rather than loading them. Skill sources live under `.claude/skills/`
 (`www-forgejo-core` plus the shared skills skilletor installs). House rules: the shared bundle
 `getty-cpan-dist@getty` plus `.claude/rules/www-forgejo-rules.md`.
