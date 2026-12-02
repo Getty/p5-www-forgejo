@@ -1,6 +1,6 @@
 Revision history for WWW-Forgejo
 
-{{$NEXT}}
+0.001     2026-12-02 19:17:31Z
 
     - Initial release: synchronous Moo client for the Forgejo REST API
       (api/v1).
