@@ -12,7 +12,7 @@ use WWW::Forgejo::URL qw( escape_component );
 use WWW::Forgejo::Entity::Team;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 has client => (is => 'ro', required => 1);
 

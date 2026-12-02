@@ -13,7 +13,7 @@ use WWW::Forgejo::Entity::QuotaGroup;
 use WWW::Forgejo::Entity::QuotaRule;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 has client => (is => 'ro', required => 1);
 

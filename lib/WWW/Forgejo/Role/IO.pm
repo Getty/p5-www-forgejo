@@ -5,7 +5,7 @@ package WWW::Forgejo::Role::IO;
 use Moo::Role;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 requires 'call';
 

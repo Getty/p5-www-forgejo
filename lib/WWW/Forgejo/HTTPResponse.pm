@@ -5,7 +5,7 @@ package WWW::Forgejo::HTTPResponse;
 use Moo;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 =head1 SYNOPSIS
 

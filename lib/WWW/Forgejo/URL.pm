@@ -9,7 +9,7 @@ use warnings;
 use Exporter 'import';
 use URI::Escape ();
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 our @EXPORT_OK = qw( escape_component );
 

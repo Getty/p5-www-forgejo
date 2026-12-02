@@ -6,7 +6,7 @@ use Moo;
 extends 'WWW::Forgejo::Entity';
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 sub name     { shift->data->{name} }
 sub limit    { shift->data->{limit} }

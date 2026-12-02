@@ -16,7 +16,7 @@ use Log::Any qw($log);
 use constant DEFAULT_MAX_PAGES => 100;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 =head1 SYNOPSIS
 

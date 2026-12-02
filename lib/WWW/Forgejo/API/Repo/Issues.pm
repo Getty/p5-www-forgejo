@@ -12,7 +12,7 @@ use WWW::Forgejo::Entity::Issue;
 use WWW::Forgejo::Entity::IssueComment;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 has client => (is => 'ro', required => 1);
 has owner  => (is => 'ro', required => 1);

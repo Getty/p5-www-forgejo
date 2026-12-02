@@ -38,7 +38,7 @@ use WWW::Forgejo::API::Repo::Statuses;
 use WWW::Forgejo::API::Repo::Teams;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 has owner  => (is => 'ro', required => 1);
 has repo   => (is => 'ro', required => 1);

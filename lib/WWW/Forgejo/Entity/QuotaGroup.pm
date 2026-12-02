@@ -10,7 +10,7 @@ extends 'WWW::Forgejo::Entity';
 use WWW::Forgejo::Entity::QuotaRule;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 =method name
 

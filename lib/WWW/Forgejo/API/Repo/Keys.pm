@@ -11,7 +11,7 @@ use WWW::Forgejo::URL qw( escape_component );
 use WWW::Forgejo::Entity::DeployKey;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 has client => (is => 'ro', required => 1);
 has owner  => (is => 'ro', required => 1);

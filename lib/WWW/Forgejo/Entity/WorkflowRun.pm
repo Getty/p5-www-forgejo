@@ -11,7 +11,7 @@ extends 'WWW::Forgejo::Entity';
 use JSON::MaybeXS qw(encode_json);
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 has owner  => (is => 'ro', required => 1);
 has repo   => (is => 'ro', required => 1);

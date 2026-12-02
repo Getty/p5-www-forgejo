@@ -12,7 +12,7 @@ use WWW::Forgejo::Entity::PullRequest;
 use WWW::Forgejo::Entity::PullRequestReview;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 has client => (is => 'ro', required => 1);
 has owner  => (is => 'ro', required => 1);

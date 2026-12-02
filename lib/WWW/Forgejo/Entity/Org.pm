@@ -18,7 +18,7 @@ use WWW::Forgejo::API::Org::Quota;
 use WWW::Forgejo::API::Org::BlockedUsers;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 =method name
 

@@ -11,7 +11,7 @@ extends 'WWW::Forgejo::Entity';
 use Carp qw(croak);
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 =method id
 

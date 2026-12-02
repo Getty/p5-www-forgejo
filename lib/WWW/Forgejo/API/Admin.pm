@@ -16,7 +16,7 @@ use WWW::Forgejo::API::Admin::Quota;
 use WWW::Forgejo::API::Admin::Runners;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 has client => (is => 'ro', required => 1);
 

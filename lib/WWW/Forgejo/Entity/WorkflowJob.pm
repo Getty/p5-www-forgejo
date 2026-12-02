@@ -11,7 +11,7 @@ extends 'WWW::Forgejo::Entity';
 use JSON::MaybeXS qw(encode_json);
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 sub id          { shift->data->{id} }
 sub name        { shift->data->{name} }

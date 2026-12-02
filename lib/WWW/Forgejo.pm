@@ -21,7 +21,7 @@ use WWW::Forgejo::API::Admin;
 use WWW::Forgejo::API::ActivityPub;
 use namespace::clean;
 
-our $VERSION = '0.001';
+our $VERSION = '0.002';
 
 =attr url
 
