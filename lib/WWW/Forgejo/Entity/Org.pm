@@ -37,7 +37,8 @@ sub name { $_[0]->data->{name} // $_[0]->data->{username} }
 
     $org->update(description => 'New description');
 
-Update the organization data.
+Update the organization data Sends the named arguments as the edit request, replaces the data of this
+object with the response (in place) and returns the object itself.
 
 =cut
 

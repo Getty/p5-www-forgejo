@@ -25,10 +25,10 @@ our $VERSION = '0.001';
 
 =attr url
 
-Raw base URL of your Forgejo instance as given, e.g. C<https://src.ci>
-(without the C</api/v1> suffix). Resolved at construction from the C<url>
-option, else the C<FORGEJO_URL> environment variable; if neither is set the
-constructor croaks with a helpful message. Any trailing slash is stripped.
+URL of your Forgejo instance as given, with trailing slashes stripped, e.g.
+C<https://src.ci>; it may already end in C</api/v1>. Resolved at construction
+from the C<url> option, else the C<FORGEJO_URL> environment variable; if
+neither is set the constructor croaks with a helpful message.
 The normalised API base is available via L</base_url>.
 
 =cut
@@ -211,7 +211,7 @@ __END__
   my $pr = $repo->pulls->create(
     title => 'Add the thing', head => 'feature-branch', base => 'main',
   );
-  $repo->pulls->merge($pr->number, %merge_options);
+  $repo->pulls->merge($pr->number, Do => 'merge');
 
   # Organizations
   my $org   = $forgejo->orgs->get('my-org');

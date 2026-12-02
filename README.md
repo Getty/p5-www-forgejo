@@ -27,6 +27,8 @@ a private network; `cpanm` installs recommended modules with
 cpanm LWP::Protocol::https
 ```
 
+The minimum Perl version is 5.020.
+
 From a checkout:
 
 ```bash
@@ -54,18 +56,18 @@ my $repo = $forgejo->repos->get('owner', 'repo-name');
 print $repo->data->{full_name}, "\n";
 
 # Issues
-for my $issue ($repo->issues->list(state => 'open')) {
+for my $issue (@{ $repo->issues->list(state => 'open') }) {
     printf "#%d %s\n", $issue->number, $issue->title;
 }
-my $issue = $repo->issues->create({ title => 'Something is broken', body => '...' });
-$repo->issues->add_comment($issue->number, { body => 'On it.' });
-$repo->issues->edit($issue->number, { title => 'Something was broken' });
+my $issue = $repo->issues->create(title => 'Something is broken', body => '...');
+$repo->issues->add_comment($issue->number, body => 'On it.');
+$repo->issues->edit($issue->number, title => 'Something was broken');
 
 # Pull requests
-my $pr = $repo->pulls->create({
+my $pr = $repo->pulls->create(
     title => 'Add the thing', head => 'feature-branch', base => 'main',
-});
-$repo->pulls->merge($pr->number, \%merge_options);
+);
+$repo->pulls->merge($pr->number, Do => 'merge');
 
 # Organizations
 my $org   = $forgejo->orgs->get('my-org');
@@ -103,12 +105,12 @@ Controllers on the client:
 | `$forgejo->users`         | `WWW::Forgejo::API::Users`         | look up and search users, their keys, repos, followers    |
 | `$forgejo->current_user`  | `WWW::Forgejo::API::CurrentUser`   | `/user/...`: settings, emails, keys, hooks, apps, secrets |
 | `$forgejo->repos`         | `WWW::Forgejo::API::Repos`         | search, get, create, migrate, fork, transfer, mirrors     |
-| `$forgejo->orgs`          | `WWW::Forgejo::API::Orgs`          | list, get, create, edit, rename, delete                   |
+| `$forgejo->orgs`          | `WWW::Forgejo::API::Orgs`          | list, get, create, edit, rename, delete, avatar, activities |
 | `$forgejo->teams`         | `WWW::Forgejo::API::Teams`         | teams by ID, their members and repositories               |
-| `$forgejo->notifications` | `WWW::Forgejo::API::Notifications` | list, count, mark read, per repository                    |
-| `$forgejo->packages`      | `WWW::Forgejo::API::Packages`      | list, get, delete, files                                  |
-| `$forgejo->admin`         | `WWW::Forgejo::API::Admin`         | `users`, `hooks`, `cron`, `quota`, `runners`              |
-| `$forgejo->activitypub`   | `WWW::Forgejo::API::ActivityPub`   | actor, inbox and outbox of a user                         |
+| `$forgejo->notifications` | `WWW::Forgejo::API::Notifications` | list, check, threads, mark read, per repository            |
+| `$forgejo->packages`      | `WWW::Forgejo::API::Packages`      | list, get, delete, files, link, unlink, upload            |
+| `$forgejo->admin`         | `WWW::Forgejo::API::Admin`         | `users`, `hooks`, `cron`, `quota`, `runners`, `orgs`, `emails`, `unadopted`, `adopt`, `delete_unadopted` |
+| `$forgejo->activitypub`   | `WWW::Forgejo::API::ActivityPub`   | actor, inbox and outbox of a user, the instance and a repository; `activity`, `activity_object` |
 
 Controllers on a repository (`my $repo = $forgejo->repos->get($owner, $name)`),
 each a `WWW::Forgejo::API::Repo::*` object bound to that repository:
@@ -116,14 +118,14 @@ each a `WWW::Forgejo::API::Repo::*` object bound to that repository:
 `actions`, `assignees`, `branches`, `branch_protections`, `collaborators`,
 `contents`, `flags`, `forks`, `git`, `hooks`, `issues`, `keys`, `labels`,
 `milestones`, `pulls`, `releases`, `reviewers`, `stargazers`, `subscribers`,
-`statuses`, `subscription`, `tags`, `tag_protections`, `topics`, `wiki`
+`statuses`, `subscription`, `tags`, `tag_protections`, `teams`, `topics`, `wiki`
 
 Controllers on an organization (`my $org = $forgejo->orgs->get($name)`), each a
 `WWW::Forgejo::API::Org::*` object:
 
 `actions`, `blocked_users`, `hooks`, `labels`, `members`, `quota`, `teams`
 
-Every controller and entity class has its own POD with one example per method
+Every controller class has its own POD with one example per method
 (`perldoc WWW::Forgejo::API::Repo::Issues`).
 
 ### Return values
@@ -145,8 +147,8 @@ The `list` and `search` methods take the query parameters of the endpoint as
 named arguments; undefined values are left out:
 
 ```perl
-my @open     = $repo->issues->list(state => 'open', labels => 'bug');
-my @branches = $repo->branches->list(page => 2, limit => 50);
+my $open     = $repo->issues->list(state => 'open', labels => 'bug');
+my $branches = $repo->branches->list(page => 2, limit => 50);
 my $found    = $forgejo->repos->search(q => 'forgejo', limit => 10);
 ```
 
@@ -177,7 +179,7 @@ code:
 - a missing mandatory argument (for example `sha required to delete a file`).
 
 Methods that ask a yes/no question (`$repo->collaborators->check($user)`,
-`$repo->pulls->is_merged($index)`, `$org->members->check(undef, $user)`) return
+`$repo->pulls->is_merged($index)`, `$org->members->check($user)`) return
 true or false instead of croaking on the `404` that means "no".
 
 ```perl

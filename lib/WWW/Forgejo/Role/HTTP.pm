@@ -66,7 +66,7 @@ A response status outside the 2xx range makes the verb methods croak with
 C<Forgejo API error: ...>, followed by the C<message> of the JSON error body if
 there is a non-empty one, else the body itself when it is one short line of
 plain text (such as C<404 page not found> for a route the instance does not
-have), else the status code. Calling a verb method without a token croaks with
+have), else the status code. Calling any request method (a verb or L</check>) without a token croaks with
 C<No API token configured> - unless the request asks for basic authentication
 with the C<auth> option, which needs no token at all.
 

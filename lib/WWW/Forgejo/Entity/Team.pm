@@ -37,7 +37,8 @@ sub name { shift->data->{name} }
 
     $team->update(permission => 'admin');
 
-Update the team data.
+Update the team data Sends the named arguments as the edit request, replaces the data of this
+object with the response (in place) and returns the object itself.
 
 =cut
 
