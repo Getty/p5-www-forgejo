@@ -1,12 +1,10 @@
 requires 'perl', '5.020';
 
-requires 'Carp';
 requires 'HTTP::Request';
 requires 'HTTP::Request::Common';
 requires 'JSON::MaybeXS';
 requires 'Log::Any';
 requires 'LWP::UserAgent';
-requires 'MIME::Base64';
 requires 'Moo';
 requires 'namespace::clean';
 requires 'URI::Escape';
@@ -16,9 +14,5 @@ requires 'URI::Escape';
 recommends 'LWP::Protocol::https';
 
 on test => sub {
-    requires 'File::Find';
     requires 'HTTP::Response';
-    requires 'IO::Compress::Gzip';
-    requires 'Scalar::Util';
-    requires 'Test::More', '0.96';
 };
