@@ -20,13 +20,14 @@ find(sub {
 }, 'lib');
 cmp_ok(scalar @modules, '>', 70, 'modules found (' . scalar(@modules) . ')');
 
+my %version;
 for my $module (sort @modules) {
     @warnings = ();
     ok(eval "require $module; 1", "$module loads") or diag $@;
     is_deeply(\@warnings, [], "$module loads without warnings");
 
     no strict 'refs';
-    is(${"${module}::VERSION"}, '0.001', "$module has a \$VERSION");
+    $version{$module} = ${"${module}::VERSION"};
 
     # Imported helpers and the Moo sugar must not be callable as methods.
     my @leaked = grep { $module->can($_) }
@@ -38,6 +39,13 @@ for my $module (sort @modules) {
         if $module ne 'WWW::Forgejo::URL' && $module->can('escape_component');
     is_deeply(\@leaked, [], "$module leaks no imported functions as methods");
 }
+
+# The build takes the distribution's version from the main module and gives it
+# to every module, so each $VERSION is held against that one, not a literal
+# that goes stale with the next bump.
+my $dist_version = $version{'WWW::Forgejo'};
+like($dist_version // '', qr/\A\d+\.\d+\z/, 'the main module carries the distribution version');
+is($version{$_}, $dist_version, "$_ has the distribution's \$VERSION") for sort keys %version;
 
 subtest 'the client keeps its public interface' => sub {
     can_ok('WWW::Forgejo', qw(
