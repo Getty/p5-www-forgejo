@@ -41,7 +41,11 @@ subtest 'admin users edit' => sub {
     my $u = $users->edit('someuser', login_name => 'someuser', admin => \1);
     is($u->{login}, 'someuser', 'edit returns user data');
     is(request(), "PATCH $base/admin/users/someuser", 'PATCH /admin/users/{username}');
-    is_deeply(body(), { login_name => 'someuser', admin => JSON::MaybeXS::true }, 'body');
+    # The expected body is decoded by the same backend, so its booleans match
+    # whatever JSON::MaybeXS picked; the wire text pins that a JSON true went
+    # out, not 1 or "1" (some backends compare their booleans as plain 1/0).
+    is_deeply(body(), decode_json('{"login_name":"someuser","admin":true}'), 'body');
+    like($io->last->content, qr/"admin":true\b/, 'admin goes out as a JSON true');
 };
 
 subtest 'admin users delete' => sub {

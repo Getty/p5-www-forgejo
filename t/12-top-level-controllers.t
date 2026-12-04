@@ -141,7 +141,10 @@ subtest 'org hooks edit' => sub {
     $io->reset->add(200, '{"id":3,"active":false}');
     my $hook = $hooks->edit(3, active => \0);
     is(request(), 'PATCH /orgs/myorg/hooks/3', 'PATCH /orgs/{org}/hooks/{id}');
-    is_deeply(body(), { active => JSON::MaybeXS::false }, 'body');
+    # Decoded by the same backend, so the booleans match whatever
+    # JSON::MaybeXS picked; the wire text pins a JSON false, not 0 or "".
+    is_deeply(body(), decode_json('{"active":false}'), 'body');
+    like($io->last->content, qr/"active":false\b/, 'active goes out as a JSON false');
     is($hook->{id}, 3, 'hook returned');
 
     $io->reset;
