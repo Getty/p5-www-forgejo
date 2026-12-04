@@ -1,0 +1,25 @@
+---
+claimed_at: 2026-12-04T09:25:51Z
+claimed_by: ct-1204b
+class: standard
+completed: 2026-12-04T09:25:51Z
+created: 2026-12-04T09:11:53Z
+id: 37
+priority: high
+started: 2026-12-04T09:25:51Z
+status: done
+tags:
+- tests
+title: t/11-clean-namespaces.t expects every $VERSION to be 0.001
+updated: 2026-12-04T09:25:51Z
+---
+
+Since every module carries its own $VERSION and the bump after the 0.001 release, t/11-clean-namespaces.t line 29 still compares each module's $VERSION with the literal '0.001': 76 of 308 asserts are red on main, and the next release would fail on every smoker.
+
+The test should hold what it means -- every module has a $VERSION, and it is the version of the distribution -- without a literal that goes stale with each release. Take the distribution's version from where the build takes it (the main module, or dist.ini when the test runs from a checkout), and check that the modules agree with it.
+
+Done: t/11 green on main and after a version bump (prove it by bumping in a scratch copy); full suite green.
+
+2026-12-04 09:15 WIP: t/11 now collects each module's $VERSION in the load loop and, after it, holds every one against the main module's (WWW::Forgejo), plus a like() that the main module's version is a decimal version - without it, all-undef or all-empty versions would compare equal and pass. Decision: reference is the main module only, no dist.ini parsing - this dist.ini has no version/manual_version line, and [@Author::GETTY] (RewriteVersion::Transitional) takes the version from the main module in a checkout and in the build alike. Collected in the loop rather than requiring WWW::Forgejo up front, so the per-module 'loads without warnings' check keeps seeing each module's first load. Verified: old t/11 red on main; new t/11 green on the checkout (0.002), on a scratch copy with every module bumped to 0.003, and in a V=0.003 dzil build; red when one module stays at 0.001, when one module has no $VERSION, when the main module has none, and when every module carries ''.
+
+2026-12-04 09:23 Done in 4cbb5b5 on branch ct-1204b (Hold each $VERSION against the main module's in t/11). Test only, lib untouched, no Changes entry. Red before: old t/11 fails 76 of 308 on main. Green after: t/11 passes on the checkout (0.002), on a scratch copy bumped to 0.003 and in a V=0.003 dzil build; fails when a module lags, lacks $VERSION, or the main module has none or an empty one. Full prove -lr t/ offline: 43 files, 2063 tests, all pass; 8 live tests skipped (no TEST_FORGEJO_URL/TOKEN).
