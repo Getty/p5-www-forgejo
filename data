@@ -1,0 +1,32 @@
+---
+claimed_at: 2026-12-04T09:11:22Z
+claimed_by: ct-1204
+class: standard
+completed: 2026-12-04T09:11:22Z
+created: 2026-12-04T08:44:50Z
+id: 36
+priority: high
+started: 2026-12-04T09:11:22Z
+status: done
+tags:
+- cpantesters
+- tests
+title: '0.001 CPAN Testers: JSON::MaybeXS::true in tests before JSON::MaybeXS 1.004'
+updated: 2026-12-04T09:11:22Z
+---
+
+WWW::Forgejo 0.001 on CPAN Testers (2026-12-04): 2 FAIL (Windows), 96 PASS. One cause.
+
+t/10-admin-users.t line 44 and t/12-top-level-controllers.t line 144 do not compile: Bareword "JSON::MaybeXS::true" (resp. "false") not allowed while "strict subs" in use. JSON::MaybeXS before 1.004 has no true/false functions, and both smokers have an older one. Either the tests stop relying on them (compare booleans in a way any JSON backend passes), or, if lib or the tests really need them, the cpanfile requires JSON::MaybeXS 1.004 in the matching phase. Check lib for the same use.
+
+Sample reports (GUID): 22b77c72-eecd-11f1-9a37-c5aaecafc64e, 5dd49c47-7cdb-1014-ba8f-da90b7005956.
+
+Done: both files compile and pass with JSON::MaybeXS 1.003 (install that version into a throwaway local::lib to prove it); full suite green.
+
+2026-12-04 08:49 WIP: cause confirmed. Both reports (Strawberry 5.24, JSON::MaybeXS 1.003010) fail to compile t/10 line 44 and t/12 line 144: JSON::MaybeXS::true/false do not exist before 1.004. Reproduced here with JSON::MaybeXS 1.003010 in a throwaway local::lib (same compile error). lib/ only imports encode_json/decode_json, which every JSON::MaybeXS has, so no cpanfile pin needed; fix goes into the two tests.
+
+2026-12-04 08:54 WIP: fixed in t/10 and t/12 only (lib untouched, no cpanfile pin). Decision: expected body = decode_json of a JSON literal (decoded by the same backend, so it works with every JSON::MaybeXS version and backend), plus a like() on the request content for the JSON true/false. Why the second assert: measured that is_deeply against a decoded boolean (and the old JSON::MaybeXS::true) lets 1/0 pass under Cpanel::JSON::XS, whose booleans stringify; the wire check fails on 1, "1", 0 under Cpanel and JSON::PP. Verified: both files pass with JSON::MaybeXS 1.004008 and 1.003010, each with Cpanel::JSON::XS and JSON::PP (hidden by an @INC hook); mutated copies (admin => 1, flipped booleans) fail under both backends.
+
+2026-12-04 08:54 Also found: t/11-clean-namespaces.t pins $VERSION to '0.001' (line 29) while cd61026 bumped every module to 0.002 - 76 of 308 asserts red on local main and on this branch, and the next release would fail everywhere. Not fixed here (out of scope).
+
+2026-12-04 08:59 Done in a512be3 on branch ct-1204 (Compare JSON booleans in tests without JSON::MaybeXS::true). Tests only, lib untouched, no cpanfile pin, no Changes entry (pure test fix). Red before: with JSON::MaybeXS 1.003010 in a throwaway local::lib both files died with the reported compile error. Green after: t/10 + t/12 pass under JSON::MaybeXS 1.004008 and 1.003010, each with Cpanel::JSON::XS and JSON::PP; mutated copies (number instead of boolean, flipped boolean) fail under both backends. Full prove -lr t/ (offline, 43 files, 2062 tests): everything passes except t/11-clean-namespaces.t, which is already red on local main (see Also found); 8 live tests skipped (no TEST_FORGEJO_URL/TOKEN).
